@@ -56,6 +56,24 @@ public class Main {
                 fiveKindCount++;
             }
         }
+        String[] score1 = new String[highCardCount];
+        String[] score2 = new String[onePairCount];
+        String[] score3 = new String[twoPairCount];
+        String[] score4 = new String[threeKindCount];
+        String[] score5 = new String[fullHouseCount];
+        String[] score6 = new String[fourKindCount];
+        String[] score7 = new String[fiveKindCount];
+        int highCardCountCurrent = 0;
+        for (int i = 0; i < lines.length; i++) {
+            String[] numbers2 = lines[i].split(",");
+            PlainPoker hand = new PlainPoker();
+            int handNumber = hand.handDetector(lines);
+            if (handNumber == 1) {
+                score1[highCardCount - highCardCountCurrent] = lines[i];
+                highCardCountCurrent++;
+            }
+        }
+        System.out.println(Arrays.toString(score1));
         System.out.println("Number of five of a kind hands: " + fiveKindCount);
         System.out.println("Number of full house hands: " + fullHouseCount);
         System.out.println("Number of four of a kind hands: " + fourKindCount);
